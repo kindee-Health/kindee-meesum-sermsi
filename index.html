@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#28734d"><meta name="description" content="กินดี มีสุ่ม — เสี่ยงเซียมซีเลือกเมนูอาหารสุขภาพจาก 50 เมนู">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon-192.png">
+<title>กินดี มีสุ่ม | เสี่ยงเซียมซีเมนูสุขภาพ</title>
+<style>
+:root{--green:#28734d;--deep:#174d36;--mint:#e5f2e8;--mint2:#f2f8f0;--orange:#efa24b;--cream:#fff9ed;--ink:#26382e;--muted:#748176;--line:#e2eadf;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:#f6f8f2;color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Thai",sans-serif;font-size:16px}
+header{padding:20px 16px 15px;text-align:center;background:linear-gradient(135deg,#e5f2e8,#fff1d9);border-bottom:1px solid var(--line)}
+.brand-mark{font-size:34px}h1{margin:0;color:var(--deep);font-size:29px;letter-spacing:.2px}header p{margin:3px 0 0;color:#607366;font-size:14px}
+main{max-width:900px;margin:auto;padding:12px 14px 90px}
+nav{display:flex;gap:7px;overflow:auto;padding:5px 0 10px;position:sticky;top:0;background:#f6f8f2;z-index:5}
+nav button{white-space:nowrap;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--green);font:700 13px inherit;padding:10px 13px;cursor:pointer}
+nav button.active{background:var(--green);color:#fff;border-color:var(--green)}
+button{font:inherit;cursor:pointer;border:0;border-radius:15px;padding:12px 15px;font-weight:750}
+.primary{background:var(--green);color:#fff}.orange{background:var(--orange);color:#503415}.soft{background:var(--mint);color:var(--deep)}.plain{background:#fff;border:1px solid var(--line);color:var(--green)}
+.panel{background:#fff;border:1px solid var(--line);border-radius:23px;padding:17px;margin:12px 0;box-shadow:0 5px 18px #1c54300a}
+h2{font-size:22px;color:var(--deep);margin:0 0 7px}h3{font-size:19px;margin:0 0 7px;color:var(--deep)}
+.small{font-size:13px;color:var(--muted);line-height:1.6}.center{text-align:center}.hidden{display:none!important}
+.hero{background:linear-gradient(155deg,#e8f4e9,#fff8e9);text-align:center;padding:20px 16px 22px}
+.hero .eyebrow{display:inline-block;background:#fff;border:1px solid #e1eadf;border-radius:99px;padding:5px 12px;color:var(--green);font-size:12px;font-weight:800}
+.hero h2{font-size:25px;margin:10px 0 2px}.hero p{margin:0 0 12px;color:#64776a}
+.semsi-stage{height:230px;display:flex;align-items:center;justify-content:center;position:relative;margin:8px auto 4px;max-width:360px}
+.sticks{position:absolute;top:10px;display:flex;gap:8px;align-items:flex-end;justify-content:center;width:100%;height:78px;z-index:1}
+.stick{width:9px;height:72px;border-radius:8px 8px 2px 2px;background:linear-gradient(90deg,#b77a36,#f2d59a,#a66c30);box-shadow:1px 2px 2px #593b2633;transform:rotate(var(--r));position:relative}
+.stick:before{content:attr(data-n);position:absolute;top:8px;left:0;right:0;text-align:center;font-size:8px;color:#69451f;font-weight:900}
+.cylinder{position:absolute;bottom:8px;width:172px;height:150px;border-radius:22px 22px 35px 35px;background:linear-gradient(90deg,#a66b31,#e3b56d 18%,#f4d99c 52%,#bd813c 83%,#8e572a);border:5px solid #9a632f;box-shadow:inset 0 0 0 4px #f6dfad,0 12px 16px #4c3a2425;overflow:hidden}
+.cylinder:before{content:"";position:absolute;left:-8px;right:-8px;top:5px;height:20px;border-radius:50%;background:linear-gradient(#f7e6bf,#c18b4c);border:3px solid #9a632f}
+.cylinder:after{content:"เซียมซี";position:absolute;top:54px;left:0;right:0;text-align:center;color:#70431e;font-size:23px;font-weight:900;letter-spacing:3px;text-shadow:0 1px #fff0c7}
+.cyl-base{position:absolute;bottom:0;left:12px;right:12px;height:14px;background:#98602d;border-radius:50%}
+.semsi-stage.shaking .stick{animation:shake .42s ease-in-out infinite alternate}
+.semsi-stage.shaking .stick:nth-child(2n){animation-delay:.12s}
+.semsi-stage.shaking .cylinder{animation:potshake .2s ease-in-out infinite alternate}
+@keyframes shake{from{transform:translateY(0) rotate(calc(var(--r) - 10deg))}to{transform:translateY(-24px) rotate(calc(var(--r) + 12deg))}}
+@keyframes potshake{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+.stage-buttons{display:flex;gap:9px;justify-content:center;flex-wrap:wrap}.stage-buttons button{min-width:155px}
+.result-card{background:#fffdf7;border:2px dashed #e6bd79;border-radius:20px;padding:16px;margin-top:15px;text-align:left}
+.result-card .number{display:inline-block;background:#fff0d4;color:#8b5a1e;padding:5px 12px;border-radius:99px;font-weight:900}
+.result-card img{width:100%;max-height:230px;object-fit:cover;border-radius:15px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.shortcut{background:#fff;border:1px solid var(--line);border-radius:17px;padding:14px;color:var(--deep);text-align:left;min-height:90px}.shortcut b{display:block;margin:4px 0}
+input,select{width:100%;border:1px solid #d4e0d3;border-radius:14px;padding:13px 14px;font:inherit;background:#fff;margin:8px 0 12px}
+.food-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.food{border:1px solid var(--line);border-radius:17px;background:#fff;overflow:hidden;cursor:pointer}
+.food img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--mint)}
+.food .copy{padding:10px}.food b{display:block;color:var(--deep);font-size:15px;line-height:1.4}.food .meta{font-size:12px;color:var(--muted);margin-top:4px}
+.detail-img{width:100%;height:240px;object-fit:cover;border-radius:17px}
+.detail-block{background:var(--mint2);border-radius:16px;padding:13px;margin:10px 0}.detail-block h3{font-size:17px}.detail-block p{white-space:pre-line;line-height:1.75;margin:5px 0}
+ul.steps{padding-left:22px;line-height:1.8}
+.pill{display:inline-block;border-radius:99px;background:var(--mint);color:var(--green);padding:4px 10px;font-size:12px;font-weight:800;margin:2px}
+.health-tabs{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}.health-tabs button{padding:9px 12px;font-size:13px}.health-copy{line-height:1.8}.health-copy li{margin:5px 0}
+footer{text-align:center;color:#7a887d;font-size:12px;padding:20px}
+@media(min-width:650px){main{padding-top:20px}.hero{padding:24px}.food-list{grid-template-columns:repeat(3,minmax(0,1fr))}.detail-img{height:340px}.semsi-stage{height:250px}}
+@media(max-width:390px){.grid{grid-template-columns:1fr 1fr}.stage-buttons button{min-width:130px;flex:1}.hero h2{font-size:22px}}
+</style>
+</head>
+<body>
+<header><div class="brand-mark">🥬 🍊</div><h1>กินดี มีสุ่ม</h1><p>เสี่ยงเซียมซีเลือกเมนูสุขภาพ • อร่อยพอดี ลดเค็ม เติมสุขภาพ</p></header>
+<main>
+<nav id="nav">
+<button class="active" data-page="home">🏠 หน้าหลัก</button>
+<button data-page="search">🧺 ค้นหาวัตถุดิบ</button>
+<button data-page="menus">🍲 50 เมนู</button>
+<button data-page="favorites">❤️ เมนูโปรด</button>
+<button data-page="health">🌿 ความรู้สุขภาพ</button>
+</nav>
+<section id="home">
+<div class="panel hero">
+<span class="eyebrow">เซียมซีเมนูสุขภาพ • 50 ใบ</span>
+<h2>วันนี้ดวงอาหารของคุณคือเมนูอะไร?</h2><p>ตั้งจิตอธิษฐาน แล้วเขย่าเซียมซีเพื่อเลือกเมนูสุขภาพ</p>
+<div class="semsi-stage" id="semsiStage">
+ <div class="sticks" id="sticks"><i class="stick" data-n="๑" style="--r:-13deg"></i><i class="stick" data-n="๒" style="--r:-7deg"></i><i class="stick" data-n="๓" style="--r:2deg"></i><i class="stick" data-n="๔" style="--r:8deg"></i><i class="stick" data-n="๕" style="--r:14deg"></i></div>
+ <div class="cylinder"><div class="cyl-base"></div></div>
+</div>
+<div class="stage-buttons"><button class="orange" id="shakeBtn">🙏 เขย่าเซียมซี</button><button class="primary hidden" id="drawBtn">🪵 หยิบไม้เซียมซี</button></div>
+<p class="small" id="stageHint">ขั้นที่ 1: กดเขย่ากระบอกเซียมซี</p>
+<div id="fortuneResult" class="result-card hidden" aria-live="polite"></div>
+</div>
+<div class="grid">
+<button class="shortcut" data-goto="search">🧺 <b>มีอะไรในตู้เย็น?</b><span class="small">ค้นหาเมนูจากวัตถุดิบ</span></button>
+<button class="shortcut" data-goto="menus">📖 <b>คลังเมนู 50 เมนู</b><span class="small">เลือกดูเมนูอาหารสุขภาพ</span></button>
+<button class="shortcut" data-goto="favorites">💚 <b>เมนูที่ชอบ</b><span class="small">บันทึกเมนูโปรดของคุณ</span></button>
+<button class="shortcut" data-goto="health">🌿 <b>3 อ. 2 ส.</b><span class="small">ดูแลสุขภาพในชีวิตประจำวัน</span></button>
+</div>
+</section>
+<section id="search" class="hidden">
+<div class="panel"><h2>🧺 มีอะไรในตู้เย็น?</h2><p class="small">พิมพ์ชื่อวัตถุดิบ เช่น ไก่ ไข่ เห็ด ฟักทอง หรือผัก ระบบจะแนะนำเมนูที่มีวัตถุดิบนั้น</p><input id="searchInput" placeholder="ค้นหาวัตถุดิบหรือชื่อเมนู..." autocomplete="off"><div id="searchResults" class="food-list"></div></div>
+</section>
+<section id="menus" class="hidden">
+<div class="panel"><h2>🍲 คลังเมนูสุขภาพ 50 เมนู</h2><input id="menuInput" placeholder="ค้นหาชื่อเมนู / วัตถุดิบ..." autocomplete="off"><div id="menuResults" class="food-list"></div></div>
+</section>
+<section id="favorites" class="hidden"><div class="panel"><h2>❤️ เมนูโปรดของฉัน</h2><div id="favoriteResults" class="food-list"></div></div></section>
+<section id="health" class="hidden">
+<div class="panel"><h2>🌿 ความรู้สุขภาพ 3 อ. 2 ส.</h2><p class="small">แนวทางส่งเสริมสุขภาพด้านอาหาร ออกกำลังกาย อารมณ์ และลดปัจจัยเสี่ยงจากบุหรี่และสุรา</p>
+<div class="health-tabs"><button class="soft" data-health="food">🥗 อาหาร</button><button class="soft" data-health="exercise">🏃 ออกกำลังกาย</button><button class="soft" data-health="emotion">🧘 อารมณ์</button><button class="soft" data-health="smoking">🚭 ไม่สูบบุหรี่</button><button class="soft" data-health="alcohol">🍺 ลดสุรา</button></div>
+<div id="healthContent" class="health-copy"></div>
+</div>
+</section>
+<section id="detail" class="hidden"><div class="panel" id="detailContent"></div></section>
+<footer>กินดี มีสุ่ม · สื่อส่งเสริมการเลือกอาหารสุขภาพจากเมนู 50 รายการ</footer>
+</main>
+<script src="menus.js"></script>
+<script>
+(()=>{
+'use strict';
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+const menus=(typeof MENUS!=='undefined' && Array.isArray(MENUS))?MENUS:[];
+const FAV_KEY='kindee-sermsi-favorites-v1';
+let favorites=[];try{favorites=JSON.parse(localStorage.getItem(FAV_KEY)||'[]')}catch(e){}
+let currentPage='home',readyToDraw=false;
+function escapeHTML(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function page(id){currentPage=id;$$('main>section').forEach(s=>s.classList.toggle('hidden',s.id!==id));$$('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});if(id==='favorites')renderFavorites()}
+$$('#nav button').forEach(b=>b.addEventListener('click',()=>page(b.dataset.page)));
+$$('[data-goto]').forEach(b=>b.addEventListener('click',()=>page(b.dataset.goto)));
+function card(m){return `<article class="food" data-open="${m.id}"><img loading="lazy" src="${escapeHTML(m.image||'')}" alt="${escapeHTML(m.name)}"><div class="copy"><b>${escapeHTML(m.name)}</b><div class="meta">${escapeHTML(m.category||'เมนูสุขภาพ')} · ${escapeHTML(m.sodium_label||'')}</div></div></article>`}
+function bindCards(root){root.querySelectorAll('[data-open]').forEach(el=>el.addEventListener('click',()=>showDetail(el.dataset.open)))}
+function renderCards(list,el){el.innerHTML=list.length?list.map(card).join(''):'<p class="small">ไม่พบเมนูที่ตรงกับคำค้น ลองใช้คำอื่นนะคะ</p>';bindCards(el)}
+function showDetail(id){const m=menus.find(x=>x.id===id);if(!m)return;page('detail');const isFav=favorites.includes(id);const steps=String(m.method||'').split(/\n/).map(x=>x.trim()).filter(Boolean).map(x=>`<li>${escapeHTML(x.replace(/^\d+[.)]\s*/,''))}</li>`).join('');$('#detailContent').innerHTML=`
+<button class="plain" id="backBtn">← กลับ</button>
+<img class="detail-img" src="${escapeHTML(m.image||'')}" alt="${escapeHTML(m.name)}">
+<h2 style="margin-top:12px">${escapeHTML(m.name)}</h2><span class="pill">${escapeHTML(m.category||'เมนูสุขภาพ')}</span>
+<div class="detail-block"><h3>🧂 ปริมาณโซเดียม</h3><b>${escapeHTML(m.sodium_label||'ไม่ระบุ')}</b><p class="small">ข้อมูลตามสูตรเมนูต้นฉบับ</p></div>
+<div class="detail-block"><h3>🥬 วัตถุดิบ</h3><p>${escapeHTML(m.ingredients||'')}</p></div>
+<div class="detail-block"><h3>🧂 เครื่องปรุง</h3><p>${escapeHTML(m.seasonings||'')}</p></div>
+<div class="detail-block"><h3>👩‍🍳 วิธีทำ</h3><ol class="steps">${steps}</ol></div>
+<div class="row"><button class="soft" id="favToggle">${isFav?'❤️ เอาออกจากเมนูโปรด':'♡ บันทึกเมนูโปรด'}</button><button class="plain" id="shareMenu">↗ แชร์เมนู</button></div>`;
+$('#backBtn').onclick=()=>page('menus');$('#favToggle').onclick=()=>{if(favorites.includes(id))favorites=favorites.filter(x=>x!==id);else favorites.push(id);localStorage.setItem(FAV_KEY,JSON.stringify(favorites));showDetail(id)};
+$('#shareMenu').onclick=async()=>{const text=`${m.name}\n${m.sodium_label}\nวัตถุดิบ\n${m.ingredients}\nเครื่องปรุง\n${m.seasonings}\nวิธีทำ\n${m.method}`;if(navigator.share){try{await navigator.share({title:m.name,text})}catch(e){}}else{try{await navigator.clipboard.writeText(text);alert('คัดลอกรายละเอียดเมนูแล้ว')}catch(e){alert(text)}}};
+}
+function renderFavorites(){renderCards(menus.filter(m=>favorites.includes(m.id)),$('#favoriteResults'))}
+function search(){const q=$('#searchInput').value.trim().toLocaleLowerCase('th');renderCards(menus.filter(m=>(m.name+' '+m.ingredients+' '+m.seasonings+' '+m.category).toLocaleLowerCase('th').includes(q)),$('#searchResults'))}
+function allSearch(){const q=$('#menuInput').value.trim().toLocaleLowerCase('th');renderCards(menus.filter(m=>(m.name+' '+m.ingredients+' '+m.seasonings+' '+m.category).toLocaleLowerCase('th').includes(q)),$('#menuResults'))}
+$('#searchInput').addEventListener('input',search);$('#menuInput').addEventListener('input',allSearch);
+function resetFortune(){readyToDraw=false;$('#semsiStage').classList.remove('shaking');$('#shakeBtn').classList.remove('hidden');$('#drawBtn').classList.add('hidden');$('#stageHint').textContent='ขั้นที่ 1: กดเขย่ากระบอกเซียมซี';}
+$('#shakeBtn').addEventListener('click',()=>{if(!menus.length){$('#stageHint').textContent='ยังโหลดข้อมูลเมนูไม่สำเร็จ กรุณารีเฟรชหน้าเว็บ';return}$('#semsiStage').classList.add('shaking');$('#shakeBtn').classList.add('hidden');$('#stageHint').textContent='กำลังเขย่าเซียมซี... ตั้งจิตอธิษฐานสักครู่นะ';setTimeout(()=>{$('#semsiStage').classList.remove('shaking');readyToDraw=true;$('#drawBtn').classList.remove('hidden');$('#stageHint').textContent='ขั้นที่ 2: เลือกหยิบไม้เซียมซี 1 ไม้'},1400)});
+$('#drawBtn').addEventListener('click',()=>{if(!readyToDraw)return;const m=menus[Math.floor(Math.random()*menus.length)];const no=String(Math.floor(Math.random()*50)+1).padStart(2,'0');$('#fortuneResult').classList.remove('hidden');$('#fortuneResult').innerHTML=`<div class="center"><span class="number">ใบเซียมซีที่ ${no}</span><p class="small">คำทำนายเมนูสุขภาพประจำมื้อนี้</p><h2>${escapeHTML(m.name)}</h2></div><img src="${escapeHTML(m.image||'')}" alt="${escapeHTML(m.name)}"><p><b>คำทำนาย:</b> วันนี้ขอให้คุณมีความสุขกับการเลือกอาหารที่ดีต่อสุขภาพ ลองเปิดใจให้เมนูนี้เป็นอีกหนึ่งตัวเลือกของมื้อนี้นะคะ</p><p class="small">${escapeHTML(m.category||'')} · ${escapeHTML(m.sodium_label||'')}</p><button class="primary" id="fortuneDetail">🔎 เปิดดูคำแนะนำและวิธีทำ</button> <button class="plain" id="drawAgain">🔄 เสี่ยงเซียมซีอีกครั้ง</button>`;$('#fortuneDetail').onclick=()=>showDetail(m.id);$('#drawAgain').onclick=()=>{ $('#fortuneResult').classList.add('hidden');resetFortune();window.scrollTo({top:0,behavior:'smooth'})};$('#stageHint').textContent='ได้ใบเซียมซีแล้ว ขอให้มื้อนี้อร่อยและสุขภาพดี';$('#drawBtn').classList.add('hidden');$('#shakeBtn').classList.remove('hidden');$('#shakeBtn').textContent='🔄 เสี่ยงเซียมซีอีกครั้ง';readyToDraw=false;});
+const health={
+food:`<h3>🥗 อ.อาหาร</h3><ul><li>กินอาหารให้หลากหลาย ครบ 5 หมู่ และเหมาะสมกับวัย</li><li>เพิ่มผักและผลไม้ เลือกอาหารสดและปรุงสุกสะอาด</li><li>ลดหวาน มัน เค็ม และชิมก่อนปรุงเพิ่ม</li><li>เลือกเนื้อสัตว์ไม่ติดมันและวิธีปรุงที่ใช้น้ำมันน้อย</li></ul>`,
+exercise:`<h3>🏃 อ.ออกกำลังกาย</h3><ul><li>เลือกกิจกรรมที่เหมาะกับวัยและสภาพร่างกาย เช่น เดินเร็ว ปั่นจักรยาน หรือเต้นแอโรบิก</li><li>เริ่มจากเบาไปหนัก อบอุ่นร่างกายก่อนและผ่อนคลายหลังออกกำลังกาย</li><li>ผู้ใหญ่ทั่วไปตั้งเป้ากิจกรรมระดับปานกลางสะสมอย่างน้อย 150 นาทีต่อสัปดาห์</li><li>ผู้มีโรคประจำตัวหรือผู้สูงอายุควรปรับกิจกรรมให้เหมาะสมและปรึกษาบุคลากรสุขภาพเมื่อจำเป็น</li></ul>`,
+emotion:`<h3>🧘 อ.อารมณ์</h3><ul><li>รู้เท่าทันอารมณ์และหาวิธีผ่อนคลายที่เหมาะกับตนเอง</li><li>พักผ่อนให้เพียงพอ ทำกิจกรรมที่ชอบ และพูดคุยกับคนที่ไว้ใจ</li><li>ฝึกหายใจช้า ๆ ทำสมาธิ หรือใช้เวลาท่ามกลางธรรมชาติ</li><li>หากเครียดต่อเนื่องจนกระทบชีวิตประจำวัน ควรขอคำปรึกษาจากผู้เชี่ยวชาญ</li></ul>`,
+smoking:`<h3>🚭 ส.ไม่สูบบุหรี่</h3><ul><li>หลีกเลี่ยงบุหรี่และผลิตภัณฑ์ยาสูบทุกชนิด รวมถึงควันบุหรี่มือสอง</li><li>หลีกเลี่ยงสถานการณ์หรือสิ่งกระตุ้นที่ทำให้อยากสูบ</li><li>ขอแรงสนับสนุนจากครอบครัวและบุคลากรสุขภาพเมื่อต้องการเลิกบุหรี่</li></ul>`,
+alcohol:`<h3>🍺 ส.ลดสุรา</h3><ul><li>หลีกเลี่ยงเครื่องดื่มแอลกอฮอล์เพื่อลดความเสี่ยงต่อสุขภาพและอุบัติเหตุ</li><li>วางแผนปฏิเสธเครื่องดื่มในงานสังสรรค์และหากิจกรรมทดแทน</li><li>หากดื่มเป็นประจำหรือมีอาการพึ่งพา ควรปรึกษาบุคลากรสุขภาพก่อนหยุดดื่มทันที</li></ul>`
+};
+function healthTab(k){$('#healthContent').innerHTML=health[k]||health.food;$$('[data-health]').forEach(b=>b.style.background=b.dataset.health===k?'var(--green)':'var(--mint)');$$('[data-health]').forEach(b=>b.style.color=b.dataset.health===k?'#fff':'var(--deep)')}
+$$('[data-health]').forEach(b=>b.addEventListener('click',()=>healthTab(b.dataset.health)));
+renderCards(menus,$('#menuResults'));healthTab('food');
+if(!menus.length)$('#stageHint').textContent='ไม่พบข้อมูลเมนู กรุณาตรวจสอบไฟล์ menus.js';
+})();
+</script>
+</body></html>
